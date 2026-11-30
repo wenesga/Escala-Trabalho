@@ -71,6 +71,10 @@ Kotlin · Jetpack Compose · Material 3 · Glance (widget) · DataStore · WorkM
 - Tudo fica no aparelho. O app não tem servidor nem conta.
 - A agenda só é usada se você ligar o **Google Agenda**.
 
+## 📄 Licença
+
+[PolyForm Noncommercial 1.0.0](LICENSE): pode ver, usar e modificar para **uso não comercial**. **Vender ou usar em produto comercial não é permitido.**
+
 ---
 
 <div align="center">
