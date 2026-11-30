@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="400" height="400">
+  <g id="setas" fill="#333" stroke="#333" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M21.8 39.7A30 30 0 0 1 76 38" fill="none" stroke-width="16"/>
+    <path d="M88 37L69 45L81 51z" stroke-width="9"/>
+    <g transform="rotate(180 50 50)">
+      <path d="M21.8 39.7A30 30 0 0 1 76 38" fill="none" stroke-width="16"/>
+      <path d="M88 37L69 45L81 51z" stroke-width="9"/>
+    </g>
+  </g>
+</svg>
