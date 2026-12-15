@@ -110,7 +110,7 @@ private fun Camadas(c: Config, grande: Boolean) {
                 .padding(8.dp),
         ) {
             Column(
-                GlanceModifier.fillMaxSize().fundo(Forma.CANTO_12, GlanceTheme.colors.surfaceVariant).padding(8.dp),
+                GlanceModifier.fillMaxSize().fundo(Forma.CANTO_12, GlanceTheme.colors.surfaceVariant).padding(horizontal = 8.dp, vertical = if (grande) 8.dp else 0.dp).padding(bottom = if (grande) 0.dp else 5.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
@@ -122,7 +122,7 @@ private fun Camadas(c: Config, grande: Boolean) {
                     titulo,
                     style = TextStyle(
                         color = corTitulo, fontWeight = FontWeight.Bold,
-                        fontSize = cabe(titulo, if (grande) 30f else 24f, 12f, true).sp,
+                        fontSize = cabe(titulo, if (grande) 30f else 20f, 12f, true).sp,
                     ),
                     maxLines = 1,
                 )
