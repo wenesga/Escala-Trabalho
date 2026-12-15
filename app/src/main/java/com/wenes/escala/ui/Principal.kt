@@ -80,12 +80,13 @@ private val AmareloFeriado = Color(0xFFFFB84D)
  * para não parecer um dia de trabalho comum. No verde, por exemplo, é o turquesa (o verde puxado para o azul).
  */
 private fun corDoExtra(cor: CorDestaque) = when (cor) {
-    CorDestaque.VERDE -> Color(0xFF20A398)
-    CorDestaque.AZUL -> Color(0xFF6B5CE7)
-    CorDestaque.ROXO -> Color(0xFFD05BC8)
+    CorDestaque.SALVIA -> Color(0xFF20A398)
+    CorDestaque.AZUL_ACO -> Color(0xFF6B5CE7)
+    CorDestaque.INDIGO -> Color(0xFFD05BC8)
     CorDestaque.TURQUESA -> Color(0xFF3D7FEF)
-    CorDestaque.LARANJA -> Color(0xFFE0B03A)
-    CorDestaque.ROSA -> Color(0xFF9B6BE0)
+    CorDestaque.MARROM -> Color(0xFFE0B03A)
+    CorDestaque.VINHO -> Color(0xFFE08A3A)
+    CorDestaque.CINZA -> Color(0xFF7F9BB8)
     CorDestaque.AUTOMATICA -> Color(0xFF7F9BB8)
 }
 
@@ -93,8 +94,8 @@ private fun corDoExtra(cor: CorDestaque) = when (cor) {
 private fun textoSobre(fundo: Color) =
     if (fundo.luminance() > 0.45f) Color(0xFF1B1C1E) else Color.White
 
-/** No tema rosa o feriado vira amarelo, para não ficar parecido com os dias de trabalho. */
-private fun corDoFeriado(cor: CorDestaque) = if (cor == CorDestaque.ROSA) AmareloFeriado else VermelhoFeriado
+/** No tema vinho o feriado vira amarelo, para não ficar parecido com os dias de trabalho. */
+private fun corDoFeriado(cor: CorDestaque) = if (cor == CorDestaque.VINHO) AmareloFeriado else VermelhoFeriado
 
 @Composable
 fun Raiz(repo: Repositorio, pedirNotificacao: () -> Unit, pedirAgenda: () -> Unit) {

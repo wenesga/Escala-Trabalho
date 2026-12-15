@@ -69,6 +69,7 @@ class AlarmeActivity : ComponentActivity() {
             val config by produceState<Config?>(null) { value = app.repositorio.atual() }
             EscalaTheme(
                 config?.cor ?: Config().cor, config?.tema ?: Config().tema, config?.fundo ?: Config().fundo,
+                config?.cheia ?: Config().cheia,
             ) {
                 TelaAlarme(
                     config = config,

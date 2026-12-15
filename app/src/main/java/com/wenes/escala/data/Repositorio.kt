@@ -31,6 +31,7 @@ class Repositorio(private val contexto: Context) {
         val cor = stringPreferencesKey("cor")
         val tema = stringPreferencesKey("tema")
         val fundo = stringPreferencesKey("fundo")
+        val cheia = booleanPreferencesKey("cheia")
         val agenda = booleanPreferencesKey("agenda")
         val local = stringPreferencesKey("local")
         val detalhe = stringPreferencesKey("detalhe")
@@ -63,9 +64,10 @@ class Repositorio(private val contexto: Context) {
             historicoDesde = p[K.historico]?.let(LocalDate::ofEpochDay),
             minutosAntesSaida = p[K.minutosAntesSaida] ?: padrao.minutosAntesSaida,
             compensarTroca = p[K.compensarTroca] ?: padrao.compensarTroca,
-            cor = p[K.cor]?.let { n -> CorDestaque.entries.firstOrNull { it.name == n } } ?: padrao.cor,
+            cor = p[K.cor]?.let(::corDeNome) ?: padrao.cor,
             tema = p[K.tema]?.let { n -> TemaApp.entries.firstOrNull { it.name == n } } ?: padrao.tema,
-            fundo = p[K.fundo]?.let { n -> FundoEscuro.entries.firstOrNull { it.name == n } } ?: padrao.fundo,
+            fundo = p[K.fundo]?.let { FundoEscuro.deNome(it) } ?: padrao.fundo,
+            cheia = p[K.cheia] ?: padrao.cheia,
         )
     }
 
@@ -83,6 +85,7 @@ class Repositorio(private val contexto: Context) {
             p[K.cor] = nova.cor.name
             p[K.tema] = nova.tema.name
             p[K.fundo] = nova.fundo.name
+            p[K.cheia] = nova.cheia
             p[K.agenda] = nova.agenda
             p[K.alarmeSaida] = nova.alarmeSaida
             p[K.titulo] = nova.titulo
@@ -122,3 +125,8 @@ class Repositorio(private val contexto: Context) {
             runCatching { LocalDate.ofEpochDay(partes[0].toLong()) to Troca.valueOf(partes[1]) }.getOrNull()
         }.toMap()
 }
+
+/** Lê a cor guardada, aceitando os nomes de antes do módulo do tema. */
+private fun corDeNome(nome: String) = CorDestaque.deNome(
+    when (nome) { "AZUL" -> "AZUL_ACO"; "VERDE" -> "SALVIA"; "ROXO" -> "INDIGO"; "LARANJA" -> "MARROM"; "ROSA" -> "VINHO"; else -> nome },
+)

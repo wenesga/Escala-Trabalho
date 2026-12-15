@@ -108,7 +108,7 @@ private fun resumo(pagina: Pagina, c: Config): String = when (pagina) {
         else -> "${c.ferias.size} períodos"
     }
     Pagina.AGENDA -> if (c.agenda) "Ligado · ${c.titulo}" else "Desligado"
-    Pagina.APARENCIA -> "${nomeDaCor(c.cor)} · ${when (c.tema) { TemaApp.SISTEMA -> "Sistema"; TemaApp.CLARO -> "Claro"; TemaApp.ESCURO -> "Escuro" }}"
+    Pagina.APARENCIA -> "${c.cor.rotulo} · ${c.tema.rotulo}"
 }
 
 /**
@@ -297,19 +297,16 @@ private fun PaginaAparencia(c: Config, aoMudar: ((Config) -> Config) -> Unit) {
     Cartao {
         Column {
             Bloco("Tema") {
-                Segmentado(
-                    listOf(TemaApp.SISTEMA to "Sistema", TemaApp.CLARO to "Claro", TemaApp.ESCURO to "Escuro"),
-                    c.tema,
-                ) { v -> aoMudar { it.copy(tema = v) } }
+                Segmentado(TemaApp.entries.map { m -> m to m.rotulo }, c.tema) { v -> aoMudar { it.copy(tema = v) } }
             }
             if (escuro) {
                 HorizontalDivider(color = cs.outlineVariant)
-                Bloco("Fundo escuro · ${c.fundo.nome}") {
+                Bloco("Escuro · ${c.fundo.rotulo}") {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         FundoEscuro.entries.forEach { fd ->
                             val sel = c.fundo == fd
                             Box(
-                                Modifier.size(40.dp).clip(CircleShape).background(fd.cor)
+                                Modifier.size(40.dp).clip(CircleShape).background(com.wenes.tema.amostraDoFundo(fd))
                                     .border(if (sel) 3.dp else 1.dp, if (sel) cs.onSurface else cs.outline, CircleShape)
                                     .clickable { aoMudar { it.copy(fundo = fd) } },
                             )
@@ -318,30 +315,30 @@ private fun PaginaAparencia(c: Config, aoMudar: ((Config) -> Config) -> Unit) {
                 }
             }
             HorizontalDivider(color = cs.outlineVariant)
-            Bloco("Destaque · ${nomeDaCor(c.cor)}") {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    CorDestaque.entries
-                        .filter { it != CorDestaque.AUTOMATICA || Build.VERSION.SDK_INT >= 31 }
-                        .forEach { cd ->
+            Bloco("Destaque · ${c.cor.rotulo}") {
+                val cores = CorDestaque.disponiveis()
+                androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val lado = minOf(40.dp, (maxWidth - 6.dp * (cores.size - 1)) / cores.size)
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        cores.forEach { cd ->
                             val sel = c.cor == cd
-                            val m = Modifier.size(40.dp).clip(CircleShape)
-                                .then(if (sel) Modifier.border(3.dp, cs.onSurface, CircleShape) else Modifier)
-                                .clickable { aoMudar { it.copy(cor = cd) } }
-                            if (cd == CorDestaque.AUTOMATICA) {
-                                Box(
-                                    m.background(esquemaDe(cd, escuro, c.fundo, ctx).primary),
-                                    contentAlignment = Alignment.Center,
-                                ) {
-                                    Icon(
-                                        Icons.Outlined.AutoAwesome, null, Modifier.size(20.dp),
-                                        tint = if (escuro) Color.White else Color(0xFF1A1A1A),
-                                    )
-                                }
-                            } else {
-                                Box(m.background(amostraDe(cd, escuro)))
+                            Box(
+                                Modifier.size(lado).clip(CircleShape)
+                                    .background(com.wenes.tema.amostraDe(cd, escuro, ctx, c.cheia))
+                                    .then(if (sel) Modifier.border(3.dp, cs.onSurface, CircleShape) else Modifier)
+                                    .clickable { aoMudar { it.copy(cor = cd) } },
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                if (cd == CorDestaque.AUTOMATICA) Icon(
+                                    Icons.Outlined.AutoAwesome, null, Modifier.size(20.dp),
+                                    tint = if (escuro) Color.White else Color(0xFF1A1A1A),
+                                )
                             }
                         }
+                    }
                 }
+                Spacer(Modifier.height(12.dp))
+                Segmentado(com.wenes.tema.EstilosDeCor, c.cheia) { v -> aoMudar { it.copy(cheia = v) } }
             }
         }
     }
@@ -432,7 +429,7 @@ private fun Linha(titulo: String, valor: String, aoClicar: () -> Unit) {
     Cartao(Modifier.clickable(onClick = aoClicar)) {
         Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(titulo, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-            Text(valor, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+            Text(valor, style = MaterialTheme.typography.titleMedium, color = com.wenes.tema.textoDestaque())
         }
     }
 }

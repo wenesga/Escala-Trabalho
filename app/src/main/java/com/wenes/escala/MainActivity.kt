@@ -40,6 +40,7 @@ class MainActivity : ComponentActivity() {
             val config by app.repositorio.config.collectAsStateWithLifecycle(initialValue = null)
             EscalaTheme(
                 config?.cor ?: Config().cor, config?.tema ?: Config().tema, config?.fundo ?: Config().fundo,
+                config?.cheia ?: Config().cheia,
             ) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     Raiz(
