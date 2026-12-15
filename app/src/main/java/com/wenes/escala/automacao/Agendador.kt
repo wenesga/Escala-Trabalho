@@ -12,6 +12,7 @@ import com.wenes.escala.data.AgendaGoogle
 import com.wenes.escala.data.Config
 import com.wenes.escala.data.Escala
 import com.wenes.escala.widget.EscalaWidget
+import com.wenes.escala.widget.EscalaWidgetPequeno
 import java.time.LocalDateTime
 import java.time.ZoneId
 
@@ -52,6 +53,7 @@ object Agendador {
         }
         agendarMeiaNoite(contexto)
         runCatching { EscalaWidget().updateAll(contexto) }
+        runCatching { EscalaWidgetPequeno().updateAll(contexto) }
         val historico = AgendaGoogle.sincronizar(contexto, c, anterior)
         if (historico != null && historico != c.historicoDesde) {
             (contexto.applicationContext as EscalaApp).repositorio.marcarHistorico(historico)

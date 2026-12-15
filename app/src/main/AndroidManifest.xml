@@ -55,6 +55,18 @@
                 android:resource="@xml/widget_escala" />
         </receiver>
 
+        <receiver
+            android:name=".widget.EscalaWidgetPequenoReceiver"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_escala_pequeno" />
+        </receiver>
+
         <receiver android:name=".automacao.AlarmeReceiver" android:exported="false" />
         <receiver android:name=".automacao.AcaoAlarmeReceiver" android:exported="false" />
         <receiver android:name=".automacao.MeiaNoiteReceiver" android:exported="false" />
