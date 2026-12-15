@@ -128,5 +128,5 @@ class Repositorio(private val contexto: Context) {
 
 /** Lê a cor guardada, aceitando os nomes de antes do módulo do tema. */
 private fun corDeNome(nome: String) = CorDestaque.deNome(
-    when (nome) { "AZUL" -> "AZUL_ACO"; "VERDE" -> "SALVIA"; "ROXO" -> "INDIGO"; "LARANJA" -> "MARROM"; "ROSA" -> "VINHO"; else -> nome },
+    when (nome) { "VERDE" -> "SALVIA"; "ROXO", "INDIGO" -> "AZUL"; "LARANJA" -> "MARROM"; "ROSA" -> "VINHO"; else -> nome },
 )
