@@ -43,7 +43,7 @@ import java.time.LocalDate
  * Dois widgets de tamanho fixo (resizeMode="none"), no estilo camadas: cartão de fora de 20 dp e, dentro dele,
  * uma peça de 12 dp com 8 dp de folga (Forma.kt). Cores do próprio app (módulo Tema-Padrao).
  *  - Quadrado 2×2: a data, "Trabalho" ou "Folga" em destaque e um detalhe.
- *  - Pequeno 2×1: "Trabalho" ou "Folga" e o detalhe.
+ *  - Pequeno 2×1: só a palavra, "Trabalho" ou "Folga".
  */
 abstract class EscalaWidgetBase(private val grande: Boolean) : GlanceAppWidget() {
 
@@ -122,11 +122,12 @@ private fun Camadas(c: Config, grande: Boolean) {
                     titulo,
                     style = TextStyle(
                         color = corTitulo, fontWeight = FontWeight.Bold,
-                        fontSize = cabe(titulo, if (grande) 30f else 22f, 12f, true).sp,
+                        fontSize = cabe(titulo, if (grande) 30f else 24f, 12f, true).sp,
                     ),
                     maxLines = 1,
                 )
-                if (detalhe.isNotEmpty()) {
+                // O pequeno mostra só a palavra.
+                if (grande && detalhe.isNotEmpty()) {
                     Spacer(GlanceModifier.height(2.dp))
                     Text(detalhe, style = TextStyle(color = texto, fontSize = cabe(detalhe, if (grande) 15f else 13f, 8f).sp), maxLines = 1)
                 }

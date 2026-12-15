@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pequeno 2×1, tamanho fixo: sem redimensionar. -->
+<!-- Pequeno 2×1 (só a palavra), tamanho fixo: sem redimensionar. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/widget_descricao_pequeno"
     android:initialLayout="@layout/glance_default_loading_layout"
