@@ -79,17 +79,14 @@ private val AmareloFeriado = Color(0xFFFFB84D)
  * Dia extra (cobriu um colega): cada cor de destaque tem a sua cor de extra, uma vizinha dela no círculo de cores,
  * para não parecer um dia de trabalho comum. No verde, por exemplo, é o turquesa (o verde puxado para o azul).
  */
-private fun corDoExtra(cor: CorDestaque) = when (cor) {
-    CorDestaque.SALVIA -> Color(0xFF20A398)
-    CorDestaque.AZUL_ACO -> Color(0xFF6B5CE7)
-    CorDestaque.INDIGO -> Color(0xFFD05BC8)
-    CorDestaque.TURQUESA -> Color(0xFF3D7FEF)
-    CorDestaque.MARROM -> Color(0xFFE0B03A)
-    CorDestaque.VINHO -> Color(0xFFE08A3A)
-    CorDestaque.CINZA -> Color(0xFF7F9BB8)
-    CorDestaque.AUTOMATICA -> Color(0xFF7F9BB8)
+private fun corDoExtra(cor: CorDestaque): Color {
+    val hsv = FloatArray(3)
+    android.graphics.Color.colorToHSV(cor.origem.toInt(), hsv)
+    hsv[0] = (hsv[0] + 60f) % 360f
+    hsv[1] = hsv[1].coerceAtLeast(0.55f)
+    hsv[2] = hsv[2].coerceAtLeast(0.8f)
+    return Color(android.graphics.Color.HSVToColor(hsv))
 }
-
 /** Número legível sobre a cor do extra: escuro nas cores claras, branco nas escuras. */
 private fun textoSobre(fundo: Color) =
     if (fundo.luminance() > 0.45f) Color(0xFF1B1C1E) else Color.White
