@@ -1,5 +1,6 @@
 package com.wenes.escala.ui
 
+import com.wenes.tema.relevoCartao
 import android.Manifest
 import android.app.AppOpsManager
 import android.app.NotificationManager
@@ -18,11 +19,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -111,8 +112,8 @@ fun AvisoDePermissao(alarmeLigado: Boolean) {
     val pedirNotificacao = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { versao++ }
 
     Card(
-        Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.large,
+        Modifier.fillMaxWidth().relevoCartao(RoundedCornerShape(16.dp)),
+        shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
     ) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -126,16 +127,13 @@ fun AvisoDePermissao(alarmeLigado: Boolean) {
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onTertiaryContainer,
             )
-            TextButton(
-                onClick = {
-                    if (falta == Permissao.NOTIFICACOES && Build.VERSION.SDK_INT >= 33) {
-                        pedirNotificacao.launch(Manifest.permission.POST_NOTIFICATIONS)
-                    } else {
-                        abrirConfiguracao(contexto, falta)
-                    }
-                },
-                modifier = Modifier.align(Alignment.End),
-            ) { Text("Permitir") }
+            Botao("Permitir", Modifier.align(Alignment.End)) {
+                if (falta == Permissao.NOTIFICACOES && Build.VERSION.SDK_INT >= 33) {
+                    pedirNotificacao.launch(Manifest.permission.POST_NOTIFICATIONS)
+                } else {
+                    abrirConfiguracao(contexto, falta)
+                }
+            }
         }
     }
 }
@@ -153,13 +151,7 @@ fun AlarmeGarantido() {
     val faltam = remember(versao) { Permissao.entries.filter { it.vale() && !it.concedida(contexto) } }
     val pedirNotificacao = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { versao++ }
 
-    Card(
-        Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.cardColors(
-            containerColor = LocalCorCartao.current ?: MaterialTheme.colorScheme.surfaceContainerLow,
-        ),
-    ) {
+    Cartao {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Alarme garantido", style = MaterialTheme.typography.titleMedium)
             if (faltam.isEmpty()) {
@@ -179,22 +171,19 @@ fun AlarmeGarantido() {
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    TextButton(onClick = {
+                    Botao("Permitir", suave = true) {
                         if (permissao == Permissao.NOTIFICACOES && Build.VERSION.SDK_INT >= 33) {
                             pedirNotificacao.launch(Manifest.permission.POST_NOTIFICATIONS)
                         } else {
                             abrirConfiguracao(contexto, permissao)
                         }
-                    }) { Text("Permitir") }
+                    }
                 }
             }
-            TextButton(
-                onClick = {
-                    Agendador.agendarSoneca(contexto, LocalDateTime.now().plusSeconds(10), Agendador.TIPO_TESTE)
-                    Toast.makeText(contexto, "O alarme toca em 10 segundos", Toast.LENGTH_LONG).show()
-                },
-                modifier = Modifier.align(Alignment.End),
-            ) { Text("Testar") }
+            Botao("Testar", Modifier.align(Alignment.End), suave = true) {
+                Agendador.agendarSoneca(contexto, LocalDateTime.now().plusSeconds(10), Agendador.TIPO_TESTE)
+                Toast.makeText(contexto, "O alarme toca em 10 segundos", Toast.LENGTH_LONG).show()
+            }
         }
     }
 }

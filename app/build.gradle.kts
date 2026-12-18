@@ -13,8 +13,8 @@ android {
         applicationId = "com.wenes.escala"
         minSdk = 26
         targetSdk = 37
-        versionCode = 8
-        versionName = "0.1.7"
+        versionCode = 9
+        versionName = "0.1.8"
     }
 
     // A chave fica fora do repositório, em keystore.properties.

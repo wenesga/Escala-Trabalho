@@ -1,12 +1,10 @@
 package com.wenes.escala.ui
 
+import com.wenes.tema.relevoCartao
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.PagerState
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,17 +14,11 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.Outline
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.asAndroidPath
-import androidx.compose.ui.graphics.nativeCanvas
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
-import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerState
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -35,14 +27,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ChevronLeft
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -52,24 +42,31 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.asAndroidPath
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wenes.escala.data.Config
 import com.wenes.escala.data.CorDestaque
-import com.wenes.escala.data.DIAS_ATE_COMPENSACAO
-import androidx.compose.ui.text.font.FontWeight
 import com.wenes.escala.data.Escala
 import com.wenes.escala.data.Feriados
 import com.wenes.escala.data.Formato
 import com.wenes.escala.data.Repositorio
 import com.wenes.escala.data.Troca
-import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.YearMonth
+import kotlinx.coroutines.launch
 
 /** Vermelho discreto dos feriados: aparece só como um tom de fundo, sem competir com a cor de destaque. */
 private val VermelhoFeriado = Color(0xFFE25B5B)
@@ -79,7 +76,7 @@ private val AmareloFeriado = Color(0xFFFFB84D)
  * Dia extra (cobriu um colega): cada cor de destaque tem a sua cor de extra, uma vizinha dela no círculo de cores,
  * para não parecer um dia de trabalho comum. No verde, por exemplo, é o turquesa (o verde puxado para o azul).
  */
-private fun corDoExtra(cor: CorDestaque): Color {
+fun corDoExtra(cor: CorDestaque): Color {
     val hsv = FloatArray(3)
     android.graphics.Color.colorToHSV(cor.origem.toInt(), hsv)
     hsv[0] = (hsv[0] + 60f) % 360f
@@ -92,7 +89,7 @@ private fun textoSobre(fundo: Color) =
     if (fundo.luminance() > 0.45f) Color(0xFF1B1C1E) else Color.White
 
 /** No tema vinho o feriado vira amarelo, para não ficar parecido com os dias de trabalho. */
-private fun corDoFeriado(cor: CorDestaque) = if (cor == CorDestaque.VINHO) AmareloFeriado else VermelhoFeriado
+fun corDoFeriado(cor: CorDestaque) = if (cor == CorDestaque.VINHO) AmareloFeriado else VermelhoFeriado
 
 @Composable
 fun Raiz(repo: Repositorio, pedirNotificacao: () -> Unit, pedirAgenda: () -> Unit) {
@@ -178,14 +175,14 @@ private fun CartaoHoje(c: Config) {
     val trabalha = Escala.trabalha(c, hoje)
     val cores = MaterialTheme.colorScheme
     Card(
-        Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.extraLarge,
+        Modifier.fillMaxWidth().relevoCartao(RoundedCornerShape(16.dp)),
+        shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             // Fundo neutro nos dois casos, igual ao widget; quem avisa é a cor do título.
             containerColor = cores.surfaceContainerHigh,
             contentColor = cores.onSurface,
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Column(Modifier.fillMaxWidth().padding(24.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text("Hoje · ${Formato.dia(hoje)}", style = MaterialTheme.typography.labelLarge)
@@ -225,7 +222,7 @@ private fun Calendario(c: Config, pager: PagerState, aoDia: (LocalDate) -> Unit)
                 textAlign = TextAlign.Center,
             )
             if (pager.currentPage != PAGINA_HOJE) {
-                TextButton(onClick = { escopo.launch { pager.animateScrollToPage(PAGINA_HOJE) } }) { Text("Hoje") }
+                Botao("Hoje", suave = true) { escopo.launch { pager.animateScrollToPage(PAGINA_HOJE) } }
             }
             IconButton(onClick = { escopo.launch { pager.animateScrollToPage(pager.currentPage + 1) } }) {
                 Icon(Icons.Outlined.ChevronRight, "Próximo")
@@ -245,7 +242,7 @@ private fun Calendario(c: Config, pager: PagerState, aoDia: (LocalDate) -> Unit)
         ) { pagina ->
             val forma = MaterialTheme.shapes.large
             Card(
-                Modifier.fillMaxWidth().padding(4.dp + FOLGA_SOMBRA).sombraCentralizada(forma),
+                Modifier.fillMaxWidth().padding(4.dp + FOLGA_SOMBRA).relevoCartao(forma),
                 shape = forma,
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
             ) {
@@ -269,7 +266,7 @@ private fun Calendario(c: Config, pager: PagerState, aoDia: (LocalDate) -> Unit)
 private val FOLGA_SOMBRA = 12.dp
 
 /** Sombra igual em todos os lados (a do Material cai para baixo). Desenhada atrás do cartão. */
-private fun Modifier.sombraCentralizada(forma: Shape): Modifier = drawBehind {
+fun Modifier.sombraCentralizada(forma: Shape): Modifier = drawBehind {
     val caminho = when (val o = forma.createOutline(size, layoutDirection, this)) {
         is Outline.Generic -> o.path
         is Outline.Rounded -> Path().apply { addRoundRect(o.roundRect) }
@@ -363,78 +360,4 @@ private fun Dia(modifier: Modifier, dia: LocalDate, c: Config, hoje: Boolean, ao
             )
         }
     }
-}
-
-@Composable
-private fun Legenda(cor: CorDestaque) {
-    val cores = MaterialTheme.colorScheme
-    @Composable
-    fun item(nome: String, marca: @Composable () -> Unit) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            marca()
-            Text(nome, style = MaterialTheme.typography.labelMedium, color = cores.onSurfaceVariant)
-        }
-    }
-    val centro = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally)
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = centro) {
-            item("Trabalho") { Box(Modifier.size(14.dp).clip(RoundedCornerShape(4.dp)).background(cores.primary)) }
-            item("Extra") { Box(Modifier.size(14.dp).clip(RoundedCornerShape(4.dp)).background(corDoExtra(cor))) }
-            item("Troca") { Box(Modifier.size(7.dp).clip(CircleShape).background(corDoExtra(cor))) }
-        }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = centro) {
-            item("Férias") {
-                Box(
-                    Modifier.size(14.dp).clip(RoundedCornerShape(4.dp)).background(
-                        androidx.compose.ui.graphics.lerp(cores.surfaceContainerHigh, cores.tertiary, 0.35f),
-                    ),
-                )
-            }
-            item("Feriado") {
-                Box(
-                    Modifier.size(width = 14.dp, height = 3.dp).clip(RoundedCornerShape(2.dp))
-                        .background(corDoFeriado(cor)),
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun ListaFeriados(mes: YearMonth) {
-    val feriados = Feriados.doMes(mes)
-    if (feriados.isEmpty()) return
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        feriados.forEach { (dia, nome) ->
-            Text(
-                "%02d/%02d · %s".format(dia.dayOfMonth, dia.monthValue, nome),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
-}
-
-@Composable
-private fun DialogoDia(c: Config, dia: LocalDate, aoTrocar: (LocalDate, Troca?) -> Unit, aoFechar: () -> Unit) {
-    val trabalha = Escala.trabalha(c, dia)
-    val trocado = c.trocas.containsKey(dia) || Escala.compensacoes(c).containsKey(dia)
-    AlertDialog(
-        onDismissRequest = aoFechar,
-        title = { Text(Formato.dia(dia)) },
-        text = {
-            Text(
-                (if (trabalha) "Trabalho" else "Folga") + (if (trocado) " (troca)" else "") +
-                    (if (Escala.emFerias(c, dia)) " (férias)" else "") +
-                    (Feriados.nome(dia)?.let { "\nFeriado: $it" } ?: ""),
-            )
-        },
-        confirmButton = {
-            Row {
-                if (trocado) TextButton(onClick = { aoTrocar(dia, null); aoFechar() }) { Text("Padrão") }
-                TextButton(onClick = { aoTrocar(dia, Troca.TRABALHA); aoFechar() }) { Text("Trabalho") }
-                TextButton(onClick = { aoTrocar(dia, Troca.FOLGA); aoFechar() }) { Text("Folga") }
-            }
-        },
-    )
 }
