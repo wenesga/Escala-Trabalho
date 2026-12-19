@@ -1,6 +1,6 @@
 package com.wenes.escala.ui
 
-import com.wenes.tema.relevoCartao
+import com.wenes.tema.CartaoPadrao
 import android.Manifest
 import android.app.AppOpsManager
 import android.app.NotificationManager
@@ -20,8 +20,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -111,11 +109,7 @@ fun AvisoDePermissao(alarmeLigado: Boolean) {
     val falta = remember(versao) { Permissao.entries.firstOrNull { it.vale() && !it.concedida(contexto) } } ?: return
     val pedirNotificacao = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { versao++ }
 
-    Card(
-        Modifier.fillMaxWidth().relevoCartao(RoundedCornerShape(16.dp)),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
-    ) {
+    CartaoPadrao(modifier = Modifier.fillMaxWidth(), cor = MaterialTheme.colorScheme.tertiaryContainer) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 "Alarme sem garantia: ${falta.titulo}",

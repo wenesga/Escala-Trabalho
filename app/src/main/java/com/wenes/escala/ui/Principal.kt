@@ -1,6 +1,6 @@
 package com.wenes.escala.ui
 
-import com.wenes.tema.relevoCartao
+import com.wenes.tema.CartaoPadrao
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -27,8 +27,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ChevronLeft
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -174,16 +172,7 @@ private fun CartaoHoje(c: Config) {
     val hoje = LocalDate.now()
     val trabalha = Escala.trabalha(c, hoje)
     val cores = MaterialTheme.colorScheme
-    Card(
-        Modifier.fillMaxWidth().relevoCartao(RoundedCornerShape(16.dp)),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(
-            // Fundo neutro nos dois casos, igual ao widget; quem avisa é a cor do título.
-            containerColor = cores.surfaceContainerHigh,
-            contentColor = cores.onSurface,
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-    ) {
+    CartaoPadrao(modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.fillMaxWidth().padding(24.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text("Hoje · ${Formato.dia(hoje)}", style = MaterialTheme.typography.labelLarge)
             Text(
@@ -241,11 +230,7 @@ private fun Calendario(c: Config, pager: PagerState, aoDia: (LocalDate) -> Unit)
             verticalAlignment = Alignment.Top, beyondViewportPageCount = 1,
         ) { pagina ->
             val forma = MaterialTheme.shapes.large
-            Card(
-                Modifier.fillMaxWidth().padding(4.dp + FOLGA_SOMBRA).relevoCartao(forma),
-                shape = forma,
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-            ) {
+            CartaoPadrao(modifier = Modifier.fillMaxWidth().padding(4.dp + FOLGA_SOMBRA), cor = MaterialTheme.colorScheme.surfaceContainerLow) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Row(Modifier.fillMaxWidth()) {
                         listOf("D", "S", "T", "Q", "Q", "S", "S").forEach {

@@ -2,8 +2,8 @@ package com.wenes.escala.ui
 
 // Peças de tela do app (cartão, linhas, botão, seletor), no mesmo desenho dos outros apps do Wenes.
 
+import com.wenes.tema.CartaoPadrao
 import com.wenes.tema.relevoBotao
-import com.wenes.tema.relevoCartao
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -21,8 +21,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Remove
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -42,13 +40,7 @@ import androidx.compose.ui.unit.dp
 /** Cartão neutro: as linhas do mesmo assunto vão num cartão só, separadas por [Divisor]. */
 @Composable
 fun Cartao(modifier: Modifier = Modifier, conteudo: @Composable ColumnScope.() -> Unit) {
-    Card(
-        modifier.fillMaxWidth().relevoCartao(RoundedCornerShape(16.dp)),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-        elevation = CardDefaults.cardElevation(0.dp),
-        content = conteudo,
-    )
+    CartaoPadrao(modifier = modifier.fillMaxWidth(), conteudo = conteudo)
 }
 
 @Composable
