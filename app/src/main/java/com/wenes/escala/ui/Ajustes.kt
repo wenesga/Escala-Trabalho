@@ -21,7 +21,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Alarm
-import androidx.compose.material.icons.outlined.AutoAwesome
+import com.wenes.tema.IconeAutomatica
 import androidx.compose.material.icons.outlined.BeachAccess
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.EditCalendar
@@ -310,10 +310,7 @@ private fun PaginaAparencia(c: Config, aoMudar: ((Config) -> Config) -> Unit) {
                                     .clickable { aoMudar { it.copy(cor = cd) } },
                                 contentAlignment = Alignment.Center,
                             ) {
-                                if (cd == CorDestaque.AUTOMATICA) Icon(
-                                    Icons.Outlined.AutoAwesome, null, Modifier.size(20.dp),
-                                    tint = if (escuro) Color.White else Color(0xFF1A1A1A),
-                                )
+                                if (cd == CorDestaque.AUTOMATICA) IconeAutomatica(escuro)
                             }
                         }
                     }
