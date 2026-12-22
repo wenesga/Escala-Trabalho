@@ -211,7 +211,7 @@ private fun Calendario(c: Config, pager: PagerState, aoDia: (LocalDate) -> Unit)
                 textAlign = TextAlign.Center,
             )
             if (pager.currentPage != PAGINA_HOJE) {
-                Botao("Hoje", suave = true) { escopo.launch { pager.animateScrollToPage(PAGINA_HOJE) } }
+                Botao("Hoje") { escopo.launch { pager.animateScrollToPage(PAGINA_HOJE) } }
             }
             IconButton(onClick = { escopo.launch { pager.animateScrollToPage(pager.currentPage + 1) } }) {
                 Icon(Icons.Outlined.ChevronRight, "Próximo")
