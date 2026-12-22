@@ -5,7 +5,6 @@ package com.wenes.escala.ui
 import com.wenes.tema.CartaoPadrao
 import com.wenes.tema.relevoBotao
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -21,7 +20,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Remove
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -34,7 +32,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 
 /** Cartão neutro: as linhas do mesmo assunto vão num cartão só, separadas por [Divisor]. */
@@ -83,25 +80,15 @@ fun Contador(
     }
 }
 
-/** Botão de cantos suaves: cheio na ação principal, [suave] (tom claro) nas outras. */
+/** Botão de cantos suaves, sempre cheio na cor de destaque. */
 @Composable
 fun Botao(
     texto: String,
     modifier: Modifier = Modifier,
-    suave: Boolean = false,
     aoTocar: () -> Unit,
 ) {
-    val cs = MaterialTheme.colorScheme
     val forma = RoundedCornerShape(12.dp)
-    if (suave) {
-        val escuro = cs.background.luminance() < 0.5f
-        FilledTonalButton(
-            onClick = aoTocar, modifier = modifier.height(48.dp).relevoBotao(forma), shape = forma,
-            border = if (escuro) BorderStroke(1.dp, cs.onPrimaryContainer.copy(alpha = .35f)) else null,
-        ) { Text(texto, maxLines = 1) }
-    } else {
-        Button(onClick = aoTocar, modifier = modifier.height(48.dp).relevoBotao(forma), shape = forma) { Text(texto, maxLines = 1) }
-    }
+    Button(onClick = aoTocar, modifier = modifier.height(48.dp).relevoBotao(forma), shape = forma) { Text(texto, maxLines = 1) }
 }
 
 /** Seletor de uma opção: faixa neutra, e a escolhida preenchida com a cor de destaque. */

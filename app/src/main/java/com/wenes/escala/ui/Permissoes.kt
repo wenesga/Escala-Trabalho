@@ -165,7 +165,7 @@ fun AlarmeGarantido() {
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    Botao("Permitir", suave = true) {
+                    Botao("Permitir") {
                         if (permissao == Permissao.NOTIFICACOES && Build.VERSION.SDK_INT >= 33) {
                             pedirNotificacao.launch(Manifest.permission.POST_NOTIFICATIONS)
                         } else {
@@ -174,7 +174,7 @@ fun AlarmeGarantido() {
                     }
                 }
             }
-            Botao("Testar", Modifier.align(Alignment.End), suave = true) {
+            Botao("Testar", Modifier.align(Alignment.End)) {
                 Agendador.agendarSoneca(contexto, LocalDateTime.now().plusSeconds(10), Agendador.TIPO_TESTE)
                 Toast.makeText(contexto, "O alarme toca em 10 segundos", Toast.LENGTH_LONG).show()
             }

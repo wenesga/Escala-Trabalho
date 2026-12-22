@@ -225,7 +225,7 @@ private fun PaginaFerias(c: Config, aoMudar: ((Config) -> Config) -> Unit) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Períodos", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                Botao("Adicionar", suave = true) { adicionando = true }
+                Botao("Adicionar") { adicionando = true }
             }
             if (c.ferias.isEmpty()) {
                 Text(
